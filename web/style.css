@@ -1,0 +1,40 @@
+/* On top of Bootstrap: the look of OpenWrt's web interface (LuCI). Dark bar, plain white page, ruled
+   section titles, grey action bars with the buttons on the right, progress bars with the text inside. */
+:root {
+  --bs-body-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bs-body-font-size: .9375rem;
+  --bs-body-color: #404040;
+  --bs-link-color-rgb: 0, 105, 214;
+  --bs-link-hover-color-rgb: 0, 67, 138;
+}
+[hidden] { display: none !important; }
+.container { max-width: 940px; }
+.navbar { background: linear-gradient(#333, #222); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); padding: .25rem 0; margin-bottom: 1.5rem; }
+.navbar-brand { font-size: 1.2rem; }
+h1 { font-size: 1.7rem; font-weight: 700; margin-bottom: .5rem; }
+h2 { font-size: 1.2rem; font-weight: 700; border-bottom: 1px solid #ddd; padding-bottom: .35rem; margin-bottom: .75rem; }
+section { margin: 2rem 0; scroll-margin-top: 1rem; }
+section p { margin-bottom: .75rem; }
+section p + h2 { margin-top: 1.75rem; }
+
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; background: #f5f5f5; border-top: 1px solid #ddd; border-radius: 0 0 3px 3px; padding: .75rem 1rem; margin-top: 1rem; }
+.btn { --bs-btn-border-radius: 4px; --bs-btn-padding-y: .3rem; --bs-btn-padding-x: .85rem; --bs-btn-font-size: .9375rem; }
+.btn-primary { --bs-btn-bg: #0069d6; --bs-btn-border-color: #0069d6; --bs-btn-hover-bg: #0057b3; --bs-btn-hover-border-color: #0057b3; --bs-btn-active-bg: #004a99; --bs-btn-disabled-bg: #0069d6; --bs-btn-disabled-border-color: #0069d6; --bs-btn-disabled-opacity: .45; }
+.btn-outline-primary { --bs-btn-color: #0069d6; --bs-btn-border-color: #0069d6; --bs-btn-hover-bg: #0069d6; --bs-btn-bg: #fff; --bs-btn-disabled-color: #0069d6; }
+.btn-outline-secondary { --bs-btn-bg: #fff; }
+
+.alert { margin: .75rem 0 0; padding: .6rem .9rem; border-radius: 4px; }
+.alert:empty { display: none; }
+.alert .form-check { margin: 0; min-height: 0; }
+.alert .form-check-input { border-color: currentColor; }
+.alert p { margin: .3rem 0 0; }
+.work { margin-top: .75rem; }
+.work .progress { height: 1.5rem; border: 1px solid #ccc; border-radius: 3px; background: #eee; position: relative; font-size: .85rem; }
+.work .progress-bar { background-color: #0069d6; transition: none; }
+.work .percent { position: absolute; inset: 0; display: grid; place-items: center; color: #222; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.work .caption { margin: 0 0 .3rem; }
+
+#log { height: 16rem; overflow: auto; margin: 0; padding: .6rem; border: 1px solid #ccc; border-radius: 3px; background: #fff; font-size: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#log-box .actions { margin-top: .75rem; }
+footer { border-top: 1px solid #ddd; padding-block: .75rem 2rem; font-size: .85rem; }
+@media (max-width: 575px) { .navbar .container { flex-wrap: wrap; } .navbar-brand { font-size: 1.05rem; } }

@@ -1,0 +1,4 @@
+# The table is at 0x10000: the ESP32-P4's bootloader starts at 0x2000 and may not fit below 0x8000.
+# Fits 4 MB of flash, so it works on every board.
+# Name,  Type, SubType, Offset,  Size
+app,     app,  factory, 0x20000, 0x300000

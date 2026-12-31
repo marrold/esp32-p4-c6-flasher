@@ -1,0 +1,9 @@
+menu "P4 C6 flasher"
+
+    config C6_FAKE
+        bool "Pretend to have an ESP32-C6 (tests in an emulator)"
+        default n
+        help
+            Replaces the link to the ESP32-C6 with a model of it (c6_fake.c). Never for a real board.
+
+endmenu

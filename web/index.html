@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-P4 WiFi chip updater</title>
+<meta name="description" content="Updates the ESP-Hosted firmware of the ESP32-C6 on ESP32-P4 boards from the browser, over USB.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23333'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%230069d6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar navbar-dark navbar-expand">
+  <div class="container">
+    <a class="navbar-brand" href="./">ESP32-P4 WiFi chip updater</a>
+    <div class="navbar-nav">
+      <a class="nav-link" href="#log-box">Log</a>
+      <a class="nav-link" href="#help">Help</a>
+      <a class="nav-link" href="https://github.com/marrold/esp32-p4-c6-flasher">Source</a>
+    </div>
+  </div>
+</nav>
+<main class="container">
+  <h1>Update the WiFi chip</h1>
+  <p>Many ESP32-P4 boards get their WiFi from a second chip, an ESP32-C6, which often comes with very old firmware. This page updates it to ESP-Hosted <span class="target">…</span> through the USB cable. You don’t need to wire anything.</p>
+
+  <p id="unsupported" class="alert alert-danger" hidden>This browser can’t use serial ports. Open the page in Chrome, Edge or Opera on a computer.</p>
+
+  <section id="step-connect">
+    <h2>1. Connect the board</h2>
+    <p>Plug a USB cable into the board and pick its port. If it has more than one USB-C socket, use the one marked UART.</p>
+    <div class="work" id="connect-work" hidden></div>
+    <div class="alert" id="connect-outcome" role="status"></div>
+    <div class="actions"><button id="connect" class="btn btn-primary">Connect</button></div>
+  </section>
+
+  <section id="step-backup">
+    <h2>2. Back up the main chip</h2>
+    <p>Updating the WiFi chip replaces the program on the ESP32-P4. Save it locally first so you can restore it once the WiFi chip is upgraded.</p>
+    <div class="work" id="backup-work" hidden></div>
+    <div class="alert" id="backup-outcome" role="status"></div>
+    <div class="actions">
+      <button id="skip-backup" class="btn btn-outline-secondary" disabled>Skip</button>
+      <button id="backup" class="btn btn-primary" disabled>Save a backup</button>
+    </div>
+  </section>
+
+  <section id="step-update">
+    <h2>3. Update the WiFi chip</h2>
+    <p>This loads a temporary program onto the ESP32-P4, which updates the ESP32-C6, restarts it and asks for its version.</p>
+    <div class="alert alert-danger"><div class="form-check">
+      <input class="form-check-input" type="checkbox" id="agree">
+      <label class="form-check-label" for="agree">I understand that this overwrites the ESP32-P4’s program, and that this page can’t bring back the ESP32-C6’s old firmware.</label>
+    </div></div>
+    <div class="work" id="update-work" hidden></div>
+    <div class="alert" id="update-outcome" role="status"></div>
+    <div class="alert alert-warning" id="force-box" hidden><div class="form-check">
+      <input class="form-check-input" type="checkbox" id="force">
+      <label class="form-check-label" for="force">Flash anyway. This installs the same version again, and overwrites the previous firmware if the WiFi chip still holds a copy of it.</label>
+    </div></div>
+    <div class="actions"><button id="update" class="btn btn-primary" disabled>Update the WiFi chip</button></div>
+  </section>
+
+  <section id="step-restore">
+    <h2>4. Restore your program</h2>
+    <p>Restore the backup, or skip this and flash your own project as usual. Projects should use ESP-Hosted 2.x to match the new firmware.</p>
+    <div class="work" id="restore-work" hidden></div>
+    <div class="alert" id="restore-outcome" role="status"></div>
+    <div class="actions">
+      <button id="skip-restore" class="btn btn-outline-secondary" disabled>Skip</button>
+      <button id="restore-from-file" class="btn btn-outline-primary" disabled>Restore from a file</button>
+      <input type="file" id="restore-file" accept=".bin" hidden>
+      <button id="restore" class="btn btn-primary" disabled>Restore the backup</button>
+    </div>
+  </section>
+
+  <section id="log-box">
+    <h2>Log</h2>
+    <pre id="log" tabindex="0" aria-label="Log"></pre>
+    <div class="actions"><button id="save-log" class="btn btn-outline-secondary">Save the log</button></div>
+  </section>
+
+  <section id="help">
+    <h2>Which boards</h2>
+    <p>Tested on the Waveshare ESP32-P4-Module-DEV-KIT. It may work for other boards with the following pinout: SDIO on GPIO 14 to 19 and reset on GPIO 54.</p>
+    <h2>If something goes wrong</h2>
+    <p>If the transfer fails, the ESP32-C6 keeps its old firmware. If the new firmware is installed but doesn’t start, the ESP32-C6 can only be repaired through its own serial pins, with a 3.3&nbsp;V USB-serial adapter. <a href="firmware/c6-complete.bin" download>Download the firmware for that</a> and follow the <a href="https://github.com/marrold/esp32-p4-c6-flasher#repairing-the-esp32-c6-by-cable">repair steps</a>.</p>
+  </section>
+</main>
+<footer class="container">The ESP32-C6 firmware is Espressif’s, built without changes. Updater version <span id="version">…</span>. <a href="licenses.html">Licences</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
